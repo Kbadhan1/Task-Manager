@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Task Manager</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <h1>My Tasks</h1>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="task"
+            placeholder="Enter task"
+            required
+        >
+
+        <input
+            type="date"
+            name="due_date"
+        >
+
+        <select name="priority">
+
+            <option value="Low">
+                Low
+            </option>
+
+            <option value="Medium">
+                Medium
+            </option>
+
+            <option value="High">
+                High
+            </option>
+
+        </select>
+
+        <button type="submit">
+            Add
+        </button>
+
+    </form>
+
+    <ul>
+
+        {% for task in tasks %}
+
+            <li>
+
+                {% if task[2] == 1 %}
+
+                    <s>{{ task[1] }}</s>
+
+                {% else %}
+
+                    {{ task[1] }}
+
+                {% endif %}
+
+                <br>
+
+                Due: {{ task[3] }}
+
+                <br>
+
+                Priority: {{ task[4] }}
+
+                <br><br>
+
+                <a href="/complete/{{ task[0] }}">
+                    Complete
+                </a>
+
+                <a href="/edit/{{ task[0] }}">
+                    Edit
+                </a>
+
+                <a href="/delete/{{ task[0] }}">
+                    Delete
+                </a>
+
+            </li>
+
+        {% endfor %}
+
+    </ul>
+
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Edit Task</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <h1>Edit Task</h1>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="task"
+            value="{{ task[1] }}"
+            required
+        >
+
+        <input
+            type="date"
+            name="due_date"
+            value="{{ task[3] }}"
+        >
+
+        <select name="priority">
+
+            <option value="Low">
+                Low
+            </option>
+
+            <option value="Medium">
+                Medium
+            </option>
+
+            <option value="High">
+                High
+            </option>
+
+        </select>
+
+        <button type="submit">
+            Save
+        </button>
+
+    </form>
+
+</body>
+
+</html>
